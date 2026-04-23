@@ -1,9 +1,6 @@
 
 # PRD — Budget-Flow API (Fluxo de Orçamento)
 
-**Persistência:** Em Memória (Volátil)
-**Segurança:** Autenticação JWT
-
 ---
 
 ## 1. Visão Geral do Produto
