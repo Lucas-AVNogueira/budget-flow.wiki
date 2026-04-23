@@ -1,5 +1,5 @@
 
-# Budget-Flow API - Epicos e User Stories
+# Budget-Flow API
 
 ## Epico 1: Seguranca e Isolamento de Dados
 
