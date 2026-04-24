@@ -264,4 +264,3 @@ Criterios de aceitacao:
 2. Cobertura de testes para fluxos felizes e de erro.
 3. Endpoints documentados com exemplos de request/response.
 4. Validacoes alinhadas com RFs e RNs do PRD.
-5. Sem regressao nos calculos de summary e na seguranca JWT.
