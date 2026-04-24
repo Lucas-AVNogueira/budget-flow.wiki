@@ -1,4 +1,4 @@
-# Budget-Flow API
+# Budget-Flow API - Epicos e User Stories
 
 ---
 
@@ -22,6 +22,9 @@ Objetivo: proteger os endpoints com JWT e impedir acesso entre casais/grupos dif
 ### US-01 - Login com JWT
 Como usuario de um casal/grupo, quero autenticar com login e senha para obter token e acessar a API com seguranca.
 
+Endpoints relacionados:
+- POST /auth/login
+
 Criterios de aceitacao:
 1. Given credenciais validas, When envio POST /auth/login, Then recebo 200 com token JWT.
 2. Given credenciais invalidas, When envio POST /auth/login, Then recebo 401.
@@ -31,6 +34,13 @@ Criterios de aceitacao:
 ### US-02 - Protecao de endpoints
 Como usuario autenticado, quero que endpoints de negocio exijam token para impedir acesso indevido.
 
+Endpoints relacionados:
+- POST /transactions
+- GET /transactions
+- PUT /transactions/{id}
+- DELETE /transactions/{id}
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given requisicao sem token, When acesso endpoint protegido, Then recebo 401 com "Acesso nao autorizado.".
 2. Given token invalido, When acesso endpoint protegido, Then recebo 401 com "Acesso nao autorizado.".
@@ -38,6 +48,12 @@ Criterios de aceitacao:
 
 ### US-03 - Isolamento por user_id
 Como usuario, quero visualizar somente meus dados para impedir vazamento entre grupos.
+
+Endpoints relacionados:
+- GET /transactions
+- GET /summary/{mes}/{ano}
+- PUT /transactions/{id}
+- DELETE /transactions/{id}
 
 Criterios de aceitacao:
 1. Given dados do usuario A e B, When usuario A lista transacoes, Then ve apenas dados de A.
@@ -53,6 +69,9 @@ Objetivo: permitir criacao, leitura, atualizacao e exclusao de lancamentos com I
 ### US-04 - Criar transacao
 Como usuario, quero registrar entrada ou saida com responsavel para controlar o orcamento mensal.
 
+Endpoints relacionados:
+- POST /transactions
+
 Criterios de aceitacao:
 1. Given payload valido, When envio POST /transactions, Then recebo 201 com transacao criada.
 2. Given criacao valida, When resposta retorna, Then inclui id gerado automaticamente.
@@ -60,6 +79,9 @@ Criterios de aceitacao:
 
 ### US-05 - Listar transacoes por mes/ano
 Como usuario, quero listar transacoes filtradas por mes e ano para analisar um periodo especifico.
+
+Endpoints relacionados:
+- GET /transactions?mes={mes}&ano={ano}
 
 Criterios de aceitacao:
 1. Given mes e ano informados, When envio GET /transactions, Then retorno apenas do periodo.
@@ -69,6 +91,9 @@ Criterios de aceitacao:
 ### US-06 - Atualizar transacao
 Como usuario, quero atualizar uma transacao para corrigir informacoes incorretas.
 
+Endpoints relacionados:
+- PUT /transactions/{id}
+
 Criterios de aceitacao:
 1. Given id existente do usuario, When envio PUT /transactions/{id}, Then recebo 200 com dados atualizados.
 2. Given id inexistente, When envio atualizacao, Then recebo 404 com "ID de transacao inexistente.".
@@ -76,6 +101,9 @@ Criterios de aceitacao:
 
 ### US-07 - Excluir transacao
 Como usuario, quero excluir transacoes indevidas mantendo a rastreabilidade de IDs.
+
+Endpoints relacionados:
+- DELETE /transactions/{id}
 
 Criterios de aceitacao:
 1. Given id existente do usuario, When envio DELETE /transactions/{id}, Then recebo 204.
@@ -91,6 +119,10 @@ Objetivo: garantir integridade das transacoes e previsibilidade para consumidore
 ### US-08 - Campo responsavel obrigatorio
 Como usuario, quero ser impedido de salvar transacao sem responsavel para garantir rastreabilidade.
 
+Endpoints relacionados:
+- POST /transactions
+- PUT /transactions/{id}
+
 Criterios de aceitacao:
 1. Given responsavel nulo, vazio ou so com espacos, When envio POST/PUT, Then recebo 400.
 2. Given erro de responsavel vazio, When API responde, Then mensagem e "O campo 'responsavel' e obrigatorio e nao pode estar vazio.".
@@ -99,6 +131,11 @@ Criterios de aceitacao:
 ### US-09 - Consistencia de valor e tipo
 Como usuario, quero que valor seja sempre positivo e que o tipo determine o impacto no saldo.
 
+Endpoints relacionados:
+- POST /transactions
+- PUT /transactions/{id}
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given valor menor ou igual a zero, When envio payload, Then recebo 400.
 2. Given tipo ENTRADA, When resumo e calculado, Then valor soma no saldo.
@@ -106,6 +143,14 @@ Criterios de aceitacao:
 
 ### US-10 - Matriz de erros padronizada
 Como consumidor da API, quero erros padronizados para facilitar integracao e testes.
+
+Endpoints relacionados:
+- POST /auth/login
+- POST /transactions
+- GET /transactions
+- PUT /transactions/{id}
+- DELETE /transactions/{id}
+- GET /summary/{mes}/{ano}
 
 Criterios de aceitacao:
 1. Given erro de validacao, When API responde, Then status e 400 com mensagem clara.
@@ -121,6 +166,9 @@ Objetivo: consolidar entradas, saidas e saldo liquido do mes para suporte a deci
 ### US-11 - Totais de entradas e despesas
 Como usuario, quero visualizar totais do mes para entender meu fluxo financeiro.
 
+Endpoints relacionados:
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given mes/ano informados, When chamo GET /summary/{mes}/{ano}, Then retorno total_entradas correto.
 2. Given mes/ano informados, When chamo GET /summary/{mes}/{ano}, Then retorno total_despesas correto.
@@ -129,6 +177,9 @@ Criterios de aceitacao:
 ### US-12 - Saldo mensal liquido
 Como usuario, quero ver o saldo mensal liquido para saber se fechei no positivo ou negativo.
 
+Endpoints relacionados:
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given totais calculados, When resumo retorna, Then saldo_mensal = total_entradas - total_despesas.
 2. Given saldo negativo, When resumo retorna, Then valor vem com sinal de subtracao.
@@ -136,6 +187,9 @@ Criterios de aceitacao:
 
 ### US-13 - Resumo por pessoa
 Como usuario, quero consolidado por responsavel para comparar contribuicoes e gastos.
+
+Endpoints relacionados:
+- GET /summary/{mes}/{ano}
 
 Criterios de aceitacao:
 1. Given transacoes com multiplos responsaveis, When chamo summary, Then retorno inclui resumo_por_pessoa.
@@ -150,6 +204,9 @@ Objetivo: sinalizar automaticamente quando o saldo mensal estiver negativo.
 ### US-14 - Flag automatica de limite excedido
 Como usuario, quero indicacao automatica de saldo negativo para agir rapidamente.
 
+Endpoints relacionados:
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given saldo_mensal < 0, When resumo e retornado, Then is_limite_excedido = true.
 2. Given saldo_mensal >= 0, When resumo e retornado, Then is_limite_excedido = false.
@@ -157,6 +214,12 @@ Criterios de aceitacao:
 
 ### US-15 - Consistencia da flag em transicoes
 Como usuario, quero que a flag mude corretamente apos criar, editar e excluir lancamentos.
+
+Endpoints relacionados:
+- POST /transactions
+- PUT /transactions/{id}
+- DELETE /transactions/{id}
+- GET /summary/{mes}/{ano}
 
 Criterios de aceitacao:
 1. Given flag false, When nova saida deixa saldo negativo, Then flag muda para true.
@@ -172,6 +235,11 @@ Objetivo: explicitar comportamento volatil do sistema e rastreabilidade via ID i
 ### US-16 - Persistencia em memoria
 Como usuario, aceito armazenamento volatil para uma execucao simples e rapida.
 
+Endpoints relacionados:
+- POST /transactions
+- GET /transactions
+- GET /summary/{mes}/{ano}
+
 Criterios de aceitacao:
 1. Given servidor em execucao, When crio transacoes, Then dados ficam em memoria.
 2. Given reinicio do servidor, When consulto dados, Then transacoes anteriores nao existem mais.
@@ -179,6 +247,9 @@ Criterios de aceitacao:
 
 ### US-17 - ID incremental global na sessao
 Como usuario, quero IDs sequenciais unicos na sessao para rastreabilidade dos lancamentos.
+
+Endpoints relacionados:
+- POST /transactions
 
 Criterios de aceitacao:
 1. Given primeira criacao da sessao, When transacao e criada, Then id inicial e 1.
